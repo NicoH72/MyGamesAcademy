@@ -13,7 +13,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("view/principal.fxml")
+                getClass().getResource("view/Principal.fxml")
         );
 
         Scene scene = new Scene(loader.load(), 1100, 600);

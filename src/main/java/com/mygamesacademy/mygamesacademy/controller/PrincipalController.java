@@ -162,7 +162,7 @@ public class PrincipalController {
 
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
-                            "/com/mygamesacademy/mygamesacademy/view/formulario.fxml")
+                            "/com/mygamesacademy/mygamesacademy/view/Formulario.fxml")
             );
 
             ScrollPane scroll = new ScrollPane(loader.load());
