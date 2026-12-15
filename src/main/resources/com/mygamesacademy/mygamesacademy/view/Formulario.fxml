@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mygamesacademy.mygamesacademy.controller.FormularioController"
+      spacing="15"
+      prefWidth="600"
+      stylesheets="@../css/estilos.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label fx:id="lblTitulo"
+           text="Registrar videojuego"
+           styleClass="titulo"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="Codigo:"
+               GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCodigo"
+                   promptText="VG-0001"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Titulo:"
+               GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTitulo"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Tipo:"
+               GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cmbTipo"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="2"/>
+
+        <Label text="Plataforma:"
+               GridPane.rowIndex="3"/>
+        <ComboBox fx:id="cmbPlataforma"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="3"/>
+
+        <Label text="Genero:"
+               GridPane.rowIndex="4"/>
+        <ComboBox fx:id="cmbGenero"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="4"/>
+
+        <Label text="Precio base:"
+               GridPane.rowIndex="5"/>
+        <TextField fx:id="txtPrecioBase"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="5"/>
+
+        <Label text="Stock:"
+               GridPane.rowIndex="6"/>
+        <TextField fx:id="txtStock"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="6"/>
+
+        <Label text="Estado:"
+               GridPane.rowIndex="7"/>
+        <ComboBox fx:id="cmbEstado"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="7"/>
+
+        <Label text="Proveedor:"
+               GridPane.rowIndex="8"/>
+        <ComboBox fx:id="cmbProveedor"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="8"/>
+
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos del nuevo proveedor"/>
+
+    <CheckBox fx:id="chkNuevoProveedor"
+              text="Registrar nuevo proveedor"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="Nombre:"
+               GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombreProveedor"
+                   disable="true"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Telefono:"
+               GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTelefonoProveedor"
+                   disable="true"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+
+        <Label text="Correo:"
+               GridPane.rowIndex="2"/>
+        <TextField fx:id="txtCorreoProveedor"
+                   disable="true"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="2"/>
+
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos del videojuego fisico"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="Formato:"
+               GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cmbFormato"
+                  disable="true"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="0"/>
+
+        <Label text="Condicion:"
+               GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbCondicion"
+                  disable="true"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="1"/>
+
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos del videojuego digital"/>
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="Tamano GB:"
+               GridPane.rowIndex="0"/>
+        <TextField fx:id="txtTamanoGB"
+                   disable="true"
+                   GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+
+        <Label text="Tipo de licencia:"
+               GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbLicencia"
+                  disable="true"
+                  GridPane.columnIndex="1"
+                  GridPane.rowIndex="1"/>
+
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+
+        <Button text="Guardar"
+                onAction="#guardar"/>
+
+        <Button text="Cancelar"
+                onAction="#cancelar"/>
+
+    </HBox>
+
+</VBox>

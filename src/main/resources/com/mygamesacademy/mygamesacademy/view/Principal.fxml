@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mygamesacademy.mygamesacademy.controller.PrincipalController"
+      spacing="15"
+      prefWidth="1100"
+      prefHeight="600"
+      stylesheets="@../css/estilos.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="MyGamesAcademy"
+           styleClass="titulo"/>
+
+    <Label text="Gestion de inventario de videojuegos"/>
+
+    <TextField fx:id="txtBuscar"
+               promptText="Buscar videojuego o proveedor"/>
+
+    <HBox spacing="10">
+
+        <Button text="Agregar"
+                onAction="#agregar"/>
+
+        <Button text="Editar"
+                onAction="#editar"/>
+
+        <Button text="Eliminar"
+                onAction="#eliminar"/>
+
+    </HBox>
+
+    <TableView fx:id="tablaVideojuegos"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colCodigo"
+                         text="Codigo" prefWidth="100"/>
+
+            <TableColumn fx:id="colTitulo"
+                         text="Titulo" prefWidth="190"/>
+
+            <TableColumn fx:id="colTipo"
+                         text="Tipo" prefWidth="90"/>
+
+            <TableColumn fx:id="colPlataforma"
+                         text="Plataforma" prefWidth="110"/>
+
+            <TableColumn fx:id="colProveedor"
+                         text="Proveedor" prefWidth="170"/>
+
+            <TableColumn fx:id="colStock"
+                         text="Stock" prefWidth="70"/>
+
+            <TableColumn fx:id="colEstado"
+                         text="Estado" prefWidth="110"/>
+
+            <TableColumn fx:id="colPrecio"
+                         text="Precio final" prefWidth="120"/>
+
+        </columns>
+
+    </TableView>
+
+</VBox>
