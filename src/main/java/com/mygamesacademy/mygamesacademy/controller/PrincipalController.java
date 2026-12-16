@@ -44,61 +44,38 @@ public class PrincipalController {
     @FXML
     private TableColumn<Videojuego, String> colPrecio;
 
-    private final VideojuegoRepository repository =
-            new VideojuegoRepository();
+    private final VideojuegoRepository repository = new VideojuegoRepository();
 
     @FXML
     public void initialize() {
 
-        colCodigo.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getCodigo()));
+        colCodigo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCodigo()));
 
-        colTitulo.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getTitulo()));
+        colTitulo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getTitulo()));
 
-        colTipo.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getTipo()));
+        colTipo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getTipo()));
 
-        colPlataforma.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getPlataforma()));
+        colPlataforma.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getPlataforma()));
 
-        colProveedor.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getProveedor().getNombre()));
+        colProveedor.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getProveedor().getNombre()));
 
-        colStock.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        String.valueOf(dato.getValue().getStock())));
+        colStock.setCellValueFactory(dato -> new SimpleStringProperty(String.valueOf(dato.getValue().getStock())));
 
-        colEstado.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        dato.getValue().getEstado()));
+        colEstado.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getEstado()));
 
-        colPrecio.setCellValueFactory(dato ->
-                new SimpleStringProperty(
-                        "$" + Math.round(
-                                dato.getValue().calcularPrecioFinal())));
+        colPrecio.setCellValueFactory(dato -> new SimpleStringProperty("$" + Math.round(dato.getValue().calcularPrecioFinal())));
 
-        txtBuscar.textProperty().addListener(
-                (observable, anterior, nuevo) -> cargarTabla());
-
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> cargarTabla(nuevo));
         cargarTabla();
     }
 
     private void cargarTabla() {
+        cargarTabla(txtBuscar.getText());
+    }
 
+    private void cargarTabla(String filtro) {
         try {
-
-            tablaVideojuegos.setItems(
-                    FXCollections.observableArrayList(
-                            repository.buscar(txtBuscar.getText())
-                    )
-            );
-
+            tablaVideojuegos.setItems(FXCollections.observableArrayList(repository.buscar(filtro)));
         } catch (Exception e) {
             mostrarAlerta(e.getMessage());
         }
@@ -112,8 +89,7 @@ public class PrincipalController {
     @FXML
     private void editar() {
 
-        Videojuego seleccionado =
-                tablaVideojuegos.getSelectionModel().getSelectedItem();
+        Videojuego seleccionado = tablaVideojuegos.getSelectionModel().getSelectedItem();
 
         if (seleccionado == null) {
             mostrarAlerta("Debe seleccionar un videojuego");
@@ -126,8 +102,7 @@ public class PrincipalController {
     @FXML
     private void eliminar() {
 
-        Videojuego seleccionado =
-                tablaVideojuegos.getSelectionModel().getSelectedItem();
+        Videojuego seleccionado = tablaVideojuegos.getSelectionModel().getSelectedItem();
 
         if (seleccionado == null) {
             mostrarAlerta("Debe seleccionar un videojuego");
@@ -135,21 +110,15 @@ public class PrincipalController {
         }
 
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
-
         alerta.setTitle("Confirmar eliminacion");
         alerta.setHeaderText("Eliminar videojuego");
-        alerta.setContentText(
-                "Desea eliminar " + seleccionado.getTitulo() + "?");
+        alerta.setContentText("Desea eliminar " + seleccionado.getTitulo() + "?");
 
-        if (alerta.showAndWait().orElse(ButtonType.CANCEL)
-                == ButtonType.OK) {
+        if (alerta.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
 
             try {
-
                 repository.eliminar(seleccionado.getCodigo());
-
                 cargarTabla();
-
             } catch (Exception e) {
                 mostrarAlerta(e.getMessage());
             }
@@ -159,23 +128,15 @@ public class PrincipalController {
     private void abrirFormulario(Videojuego videojuego) {
 
         try {
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/com/mygamesacademy/mygamesacademy/view/Formulario.fxml")
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/mygamesacademy/mygamesacademy/view/Formulario.fxml")
             );
-
             ScrollPane scroll = new ScrollPane(loader.load());
             scroll.setFitToWidth(true);
             scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
             Scene scene = new Scene(scroll, 620, 700);
 
-            scene.getStylesheets().add(
-                    getClass().getResource(
-                            "/com/mygamesacademy/mygamesacademy/css/estilos.css"
-                    ).toExternalForm()
-            );
+            scene.getStylesheets().add(getClass().getResource("/com/mygamesacademy/mygamesacademy/css/estilos.css").toExternalForm());
 
             FormularioController controller = loader.getController();
 
@@ -200,7 +161,6 @@ public class PrincipalController {
     private void mostrarAlerta(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
-
         alerta.setTitle("MyGamesAcademy");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
