@@ -7,20 +7,18 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class FormularioController {
 
     @FXML
     private Label lblTitulo;
 
     @FXML
-    private TextField txtCodigo, txtTitulo, txtPrecioBase,
-            txtStock, txtTamanoGB, txtNombreProveedor,
-            txtTelefonoProveedor, txtCorreoProveedor;
+    private TextField txtCodigo, txtTitulo, txtPrecioBase, txtStock, txtTamanoGB, txtNombreProveedor, txtTelefonoProveedor, txtCorreoProveedor;
 
     @FXML
-    private ComboBox<String> cmbTipo, cmbPlataforma,
-            cmbGenero, cmbEstado, cmbFormato,
-            cmbCondicion, cmbLicencia;
+    private ComboBox<String> cmbTipo, cmbPlataforma, cmbGenero, cmbEstado, cmbFormato, cmbCondicion, cmbLicencia;
 
     @FXML
     private ComboBox<Proveedor> cmbProveedor;
@@ -28,11 +26,9 @@ public class FormularioController {
     @FXML
     private CheckBox chkNuevoProveedor;
 
-    private final VideojuegoRepository videojuegoRepository =
-            new VideojuegoRepository();
+    private final VideojuegoRepository videojuegoRepository = new VideojuegoRepository();
 
-    private final ProveedorRepository proveedorRepository =
-            new ProveedorRepository();
+    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
 
     private boolean editando = false;
 
@@ -41,42 +37,31 @@ public class FormularioController {
 
         cmbTipo.getItems().addAll("Fisico", "Digital");
 
-        cmbPlataforma.getItems().addAll(
-                "PC", "PlayStation", "Xbox", "Nintendo");
+        cmbPlataforma.getItems().addAll("PC", "PlayStation", "Xbox", "Nintendo");
 
-        cmbGenero.getItems().addAll(
-                "Accion", "Aventura", "Deportes",
-                "RPG", "Estrategia");
+        cmbGenero.getItems().addAll("Accion", "Aventura", "Deportes", "RPG", "Estrategia");
 
-        cmbEstado.getItems().addAll(
-                "Pendiente", "Disponible", "Retirado");
+        cmbEstado.getItems().addAll("Pendiente", "Disponible", "Retirado");
 
-        cmbFormato.getItems().addAll(
-                "DVD", "Cartucho", "Blu-ray");
+        cmbFormato.getItems().addAll("DVD", "Cartucho", "Blu-ray");
 
-        cmbCondicion.getItems().addAll(
-                "Nuevo", "Usado");
+        cmbCondicion.getItems().addAll("Nuevo", "Usado");
 
-        cmbLicencia.getItems().addAll(
-                "Estandar", "Premium");
+        cmbLicencia.getItems().addAll("Estandar", "Premium");
 
         cmbEstado.setValue("Pendiente");
         cmbEstado.setDisable(true);
 
         cmbTipo.setOnAction(evento -> habilitarCampos());
 
-        chkNuevoProveedor.setOnAction(
-                evento -> habilitarProveedor());
-
+        chkNuevoProveedor.setOnAction(evento -> habilitarProveedor());
         cargarProveedores();
     }
 
     private void cargarProveedores() {
 
         try {
-
-            cmbProveedor.getItems().setAll(
-                    proveedorRepository.listar());
+            cmbProveedor.getItems().setAll(proveedorRepository.listar());
 
         } catch (Exception e) {
             mostrarAlerta(e.getMessage());
@@ -109,34 +94,21 @@ public class FormularioController {
     public void cargarVideojuego(Videojuego videojuego) {
 
         editando = true;
-
         lblTitulo.setText("Editar videojuego");
-
         txtCodigo.setText(videojuego.getCodigo());
         txtCodigo.setDisable(true);
-
         txtTitulo.setText(videojuego.getTitulo());
-
         cmbTipo.setValue(videojuego.getTipo());
-
         cmbPlataforma.setValue(videojuego.getPlataforma());
-
         cmbGenero.setValue(videojuego.getGenero());
-
-        txtPrecioBase.setText(
-                String.valueOf(videojuego.getPrecioBase()));
-
-        txtStock.setText(
-                String.valueOf(videojuego.getStock()));
-
+        txtPrecioBase.setText(String.valueOf(videojuego.getPrecioBase()));
+        txtStock.setText(String.valueOf(videojuego.getStock()));
         cmbEstado.setValue(videojuego.getEstado());
         cmbEstado.setDisable(false);
 
         for (Proveedor proveedor : cmbProveedor.getItems()) {
 
-            if (proveedor.getId() ==
-                    videojuego.getProveedor().getId()) {
-
+            if (proveedor.getId() == videojuego.getProveedor().getId()) {
                 cmbProveedor.setValue(proveedor);
                 break;
             }
@@ -149,12 +121,9 @@ public class FormularioController {
 
         } else if (videojuego instanceof VideojuegoDigital digital) {
 
-            txtTamanoGB.setText(
-                    String.valueOf(digital.getTamanoGB()));
-
+            txtTamanoGB.setText(String.valueOf(digital.getTamanoGB()));
             cmbLicencia.setValue(digital.getTipoLicencia());
         }
-
         habilitarCampos();
     }
 
@@ -169,34 +138,24 @@ public class FormularioController {
             String plataforma = cmbPlataforma.getValue();
             String genero = cmbGenero.getValue();
 
-            int precioBase = Integer.parseInt(
-                    txtPrecioBase.getText().trim());
+            int precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
 
-            int stock = Integer.parseInt(
-                    txtStock.getText().trim());
+            int stock = Integer.parseInt(txtStock.getText().trim());
 
             Proveedor proveedor;
 
-            boolean nuevoProveedor =
-                    chkNuevoProveedor.isSelected();
+            boolean nuevoProveedor = chkNuevoProveedor.isSelected();
 
             if (nuevoProveedor) {
 
-                proveedor = new Proveedor(
-                        0,
-                        txtNombreProveedor.getText().trim(),
-                        txtTelefonoProveedor.getText().trim(),
-                        txtCorreoProveedor.getText().trim()
-                );
+                proveedor = new Proveedor(0, txtNombreProveedor.getText().trim(), txtTelefonoProveedor.getText().trim(), txtCorreoProveedor.getText().trim());
 
             } else {
 
                 proveedor = cmbProveedor.getValue();
 
                 if (proveedor == null) {
-
-                    throw new IllegalArgumentException(
-                            "Debe seleccionar un proveedor");
+                    throw new IllegalArgumentException("Debe seleccionar un proveedor");
                 }
             }
 
@@ -204,48 +163,24 @@ public class FormularioController {
 
             if ("Fisico".equals(tipo)) {
 
-                videojuego = new VideojuegoFisico(
-                        codigo,
-                        titulo,
-                        plataforma,
-                        genero,
-                        precioBase,
-                        stock,
-                        proveedor,
-                        cmbFormato.getValue(),
-                        cmbCondicion.getValue()
-                );
+                videojuego = new VideojuegoFisico(codigo, titulo, plataforma, genero, precioBase, stock, proveedor, cmbFormato.getValue(), cmbCondicion.getValue());
 
             } else if ("Digital".equals(tipo)) {
 
-                double tamanoGB = Double.parseDouble(
-                        txtTamanoGB.getText().trim());
+                double tamanoGB = Double.parseDouble(txtTamanoGB.getText().trim());
 
-                videojuego = new VideojuegoDigital(
-                        codigo,
-                        titulo,
-                        plataforma,
-                        genero,
-                        precioBase,
-                        stock,
-                        proveedor,
-                        tamanoGB,
-                        cmbLicencia.getValue()
-                );
+                videojuego = new VideojuegoDigital(codigo, titulo, plataforma, genero, precioBase, stock, proveedor, tamanoGB, cmbLicencia.getValue());
 
             } else {
 
-                throw new IllegalArgumentException(
-                        "Debe seleccionar un tipo de videojuego");
+                throw new IllegalArgumentException("Debe seleccionar un tipo de videojuego");
             }
 
             videojuego.setEstado(cmbEstado.getValue());
 
-            if (!editando &&
-                    videojuegoRepository.buscarPorCodigo(codigo) != null) {
+            if (!editando && videojuegoRepository.buscarPorCodigo(codigo) != null) {
 
-                throw new IllegalArgumentException(
-                        "Ya existe un videojuego con ese codigo");
+                throw new IllegalArgumentException("Ya existe un videojuego con ese codigo");
             }
 
             if (nuevoProveedor) {
@@ -267,17 +202,14 @@ public class FormularioController {
             alerta.setHeaderText(null);
             alerta.setContentText("Videojuego guardado correctamente");
             alerta.showAndWait();
-
             cerrarVentana();
 
         } catch (NumberFormatException e) {
-
-            mostrarAlerta(
-                    "Debe ingresar valores numericos validos");
-
-        } catch (Exception e) {
-
+            mostrarAlerta("Debe ingresar valores numericos validos");
+        } catch (IllegalArgumentException e) {
             mostrarAlerta(e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta("Error de base de datos: " + e.getMessage());
         }
     }
 
@@ -289,14 +221,12 @@ public class FormularioController {
     private void cerrarVentana() {
 
         Stage ventana = (Stage) txtCodigo.getScene().getWindow();
-
         ventana.close();
     }
 
     private void mostrarAlerta(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);
-
         alerta.setTitle("MyGamesAcademy");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
