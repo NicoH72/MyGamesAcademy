@@ -5,15 +5,9 @@ public class VideojuegoFisico extends Videojuego {
     private String formato;
     private String condicion;
 
-    public VideojuegoFisico(String codigo, String titulo,
-                            String plataforma, String genero,
-                            int precioBase, int stock,
-                            Proveedor proveedor,
-                            String formato, String condicion) {
-
+    public VideojuegoFisico(String codigo, String titulo, String plataforma, String genero, int precioBase, int stock, Proveedor proveedor, String formato, String condicion) {
         super(codigo, titulo, plataforma, genero,
                 precioBase, stock, proveedor);
-
         setFormato(formato);
         setCondicion(condicion);
     }
@@ -23,29 +17,21 @@ public class VideojuegoFisico extends Videojuego {
     }
 
     public void setFormato(String formato) {
-        if (!"DVD".equals(formato)
-                && !"Cartucho".equals(formato)
-                && !"Blu-ray".equals(formato)) {
+        if (!"DVD".equals(formato) && !"Cartucho".equals(formato) && !"Blu-ray".equals(formato)) {
 
-            throw new IllegalArgumentException(
-                    "Formato fisico no valido");
+            throw new IllegalArgumentException("Formato fisico no valido");
         }
 
         this.formato = formato;
     }
-
     public String getCondicion() {
         return condicion;
     }
 
     public void setCondicion(String condicion) {
-        if (!"Nuevo".equals(condicion)
-                && !"Usado".equals(condicion)) {
-
-            throw new IllegalArgumentException(
-                    "Condicion no valida");
+        if (!"Nuevo".equals(condicion) && !"Usado".equals(condicion)) {
+            throw new IllegalArgumentException("Condicion no valida");
         }
-
         this.condicion = condicion;
     }
 

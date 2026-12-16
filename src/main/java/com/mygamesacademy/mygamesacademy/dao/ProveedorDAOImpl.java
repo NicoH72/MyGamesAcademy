@@ -12,21 +12,16 @@ public class ProveedorDAOImpl implements ProveedorDAO {
     @Override
     public void agregar(Proveedor proveedor) throws SQLException {
 
-        String sql = """
-                INSERT INTO proveedor (nombre, telefono, correo)
-                VALUES (?, ?, ?)
-                """;
+        String sql = """ 
+                INSERT INTO proveedor (nombre, telefono, correo) 
+                VALUES (?, ?, ?) """;
 
         try (Connection con = ConexionBD.conectar();
-             PreparedStatement ps = con.prepareStatement(
-                     sql, Statement.RETURN_GENERATED_KEYS)) {
-
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, proveedor.getNombre());
             ps.setString(2, proveedor.getTelefono());
             ps.setString(3, proveedor.getCorreo());
-
             ps.executeUpdate();
-
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
                     proveedor.setId(rs.getInt(1));
@@ -48,13 +43,8 @@ public class ProveedorDAOImpl implements ProveedorDAO {
 
             while (rs.next()) {
 
-                Proveedor proveedor = new Proveedor(
-                        rs.getInt("id_proveedor"),
-                        rs.getString("nombre"),
-                        rs.getString("telefono"),
-                        rs.getString("correo")
+                Proveedor proveedor = new Proveedor(rs.getInt("id_proveedor"), rs.getString("nombre"), rs.getString("telefono"), rs.getString("correo")
                 );
-
                 proveedores.add(proveedor);
             }
         }
@@ -72,18 +62,10 @@ public class ProveedorDAOImpl implements ProveedorDAO {
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
             ps.setInt(1, id);
-
             try (ResultSet rs = ps.executeQuery()) {
-
                 if (rs.next()) {
-
-                    return new Proveedor(
-                            rs.getInt("id_proveedor"),
-                            rs.getString("nombre"),
-                            rs.getString("telefono"),
-                            rs.getString("correo")
+                    return new Proveedor(rs.getInt("id_proveedor"), rs.getString("nombre"), rs.getString("telefono"), rs.getString("correo")
                     );
                 }
             }
@@ -103,12 +85,10 @@ public class ProveedorDAOImpl implements ProveedorDAO {
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
             ps.setString(1, proveedor.getNombre());
             ps.setString(2, proveedor.getTelefono());
             ps.setString(3, proveedor.getCorreo());
             ps.setInt(4, proveedor.getId());
-
             ps.executeUpdate();
         }
     }
@@ -123,7 +103,6 @@ public class ProveedorDAOImpl implements ProveedorDAO {
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
             ps.setInt(1, id);
             ps.executeUpdate();
         }

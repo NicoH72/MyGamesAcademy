@@ -54,21 +54,17 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                 }
 
                 insertarSubtipo(con, videojuego);
-
                 con.commit();
-
                 videojuego.setEstado("Pendiente");
 
             } catch (SQLException | RuntimeException e) {
-
                 con.rollback();
                 throw e;
             }
         }
     }
 
-    private void insertarSubtipo(Connection con,
-                                 Videojuego videojuego)
+    private void insertarSubtipo(Connection con, Videojuego videojuego)
             throws SQLException {
 
         if (videojuego instanceof VideojuegoFisico fisico) {
@@ -84,7 +80,6 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                 ps.setString(1, fisico.getCodigo());
                 ps.setString(2, fisico.getFormato());
                 ps.setString(3, fisico.getCondicion());
-
                 ps.executeUpdate();
             }
 
@@ -101,7 +96,6 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                 ps.setString(1, digital.getCodigo());
                 ps.setDouble(2, digital.getTamanoGB());
                 ps.setString(3, digital.getTipoLicencia());
-
                 ps.executeUpdate();
             }
 
@@ -122,11 +116,9 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
                 videojuegos.add(convertirVideojuego(rs));
             }
         }
-
         return videojuegos;
     }
 
@@ -138,59 +130,31 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
             ps.setString(1, codigo);
 
             try (ResultSet rs = ps.executeQuery()) {
-
                 if (rs.next()) {
                     return convertirVideojuego(rs);
                 }
             }
         }
-
         return null;
     }
 
     private Videojuego convertirVideojuego(ResultSet rs)
             throws SQLException {
 
-        Proveedor proveedor = new Proveedor(
-                rs.getInt("id_proveedor"),
-                rs.getString("nombre"),
-                rs.getString("telefono"),
-                rs.getString("correo")
-        );
+        Proveedor proveedor = new Proveedor(rs.getInt("id_proveedor"), rs.getString("nombre"), rs.getString("telefono"), rs.getString("correo"));
 
         Videojuego videojuego;
 
         if ("Fisico".equals(rs.getString("tipo"))) {
 
-            videojuego = new VideojuegoFisico(
-                    rs.getString("codigo"),
-                    rs.getString("titulo"),
-                    rs.getString("plataforma"),
-                    rs.getString("genero"),
-                    rs.getInt("precio_base"),
-                    rs.getInt("stock"),
-                    proveedor,
-                    rs.getString("formato"),
-                    rs.getString("condicion")
-            );
+            videojuego = new VideojuegoFisico(rs.getString("codigo"), rs.getString("titulo"), rs.getString("plataforma"), rs.getString("genero"), rs.getInt("precio_base"), rs.getInt("stock"), proveedor, rs.getString("formato"), rs.getString("condicion"));
 
         } else if ("Digital".equals(rs.getString("tipo"))) {
 
-            videojuego = new VideojuegoDigital(
-                    rs.getString("codigo"),
-                    rs.getString("titulo"),
-                    rs.getString("plataforma"),
-                    rs.getString("genero"),
-                    rs.getInt("precio_base"),
-                    rs.getInt("stock"),
-                    proveedor,
-                    rs.getDouble("tamano_gb"),
-                    rs.getString("tipo_licencia")
-            );
+            videojuego = new VideojuegoDigital(rs.getString("codigo"), rs.getString("titulo"), rs.getString("plataforma"), rs.getString("genero"), rs.getInt("precio_base"), rs.getInt("stock"), proveedor, rs.getDouble("tamano_gb"), rs.getString("tipo_licencia"));
 
         } else {
             throw new SQLException("Tipo de videojuego desconocido");
@@ -200,7 +164,6 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
 
         return videojuego;
     }
-
     @Override
     public void actualizar(Videojuego videojuego)
             throws SQLException {
@@ -212,7 +175,6 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                     tipo = ?, id_proveedor = ?
                 WHERE codigo = ?
                 """;
-
         try (Connection con = ConexionBD.conectar()) {
 
             con.setAutoCommit(false);
@@ -230,14 +192,11 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                     ps.setString(7, videojuego.getTipo());
                     ps.setInt(8, videojuego.getProveedor().getId());
                     ps.setString(9, videojuego.getCodigo());
-
                     ps.executeUpdate();
                 }
 
                 eliminarSubtipos(con, videojuego.getCodigo());
-
                 insertarSubtipo(con, videojuego);
-
                 con.commit();
 
             } catch (SQLException | RuntimeException e) {
@@ -262,13 +221,11 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
                 """;
 
         try (PreparedStatement ps = con.prepareStatement(sqlFisico)) {
-
             ps.setString(1, codigo);
             ps.executeUpdate();
         }
 
         try (PreparedStatement ps = con.prepareStatement(sqlDigital)) {
-
             ps.setString(1, codigo);
             ps.executeUpdate();
         }
@@ -284,7 +241,6 @@ public class VideojuegoDAOImpl implements VideojuegoDAO {
 
         try (Connection con = ConexionBD.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
             ps.setString(1, codigo);
             ps.executeUpdate();
         }

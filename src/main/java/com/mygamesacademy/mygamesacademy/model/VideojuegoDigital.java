@@ -5,31 +5,19 @@ public class VideojuegoDigital extends Videojuego {
     private double tamanoGB;
     private String tipoLicencia;
 
-    public VideojuegoDigital(String codigo, String titulo,
-                             String plataforma, String genero,
-                             int precioBase, int stock,
-                             Proveedor proveedor,
-                             double tamanoGB, String tipoLicencia) {
-
-        super(codigo, titulo, plataforma, genero,
-                precioBase, stock, proveedor);
-
+    public VideojuegoDigital(String codigo, String titulo, String plataforma, String genero, int precioBase, int stock, Proveedor proveedor, double tamanoGB, String tipoLicencia) {
+        super(codigo, titulo, plataforma, genero, precioBase, stock, proveedor);
         setTamanoGB(tamanoGB);
         setTipoLicencia(tipoLicencia);
     }
-
     public double getTamanoGB() {
         return tamanoGB;
     }
 
     public void setTamanoGB(double tamanoGB) {
-        if (!Double.isFinite(tamanoGB)
-                || tamanoGB < 0.1 || tamanoGB > 500) {
-
-            throw new IllegalArgumentException(
-                    "El tamano debe estar entre 0.1 y 500 GB");
+        if (!Double.isFinite(tamanoGB) || tamanoGB < 0.1 || tamanoGB > 500) {
+            throw new IllegalArgumentException("El tamaño debe estar entre 0.1 y 500 GB");
         }
-
         this.tamanoGB = tamanoGB;
     }
 
@@ -38,11 +26,8 @@ public class VideojuegoDigital extends Videojuego {
     }
 
     public void setTipoLicencia(String tipoLicencia) {
-        if (!"Estandar".equals(tipoLicencia)
-                && !"Premium".equals(tipoLicencia)) {
-
-            throw new IllegalArgumentException(
-                    "Tipo de licencia no valido");
+        if (!"Estandar".equals(tipoLicencia) && !"Premium".equals(tipoLicencia)) {
+            throw new IllegalArgumentException("Tipo de licencia no valido");
         }
 
         this.tipoLicencia = tipoLicencia;

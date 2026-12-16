@@ -7,8 +7,7 @@ public class Proveedor {
     private String telefono;
     private String correo;
 
-    public Proveedor(int id, String nombre,
-                     String telefono, String correo) {
+    public Proveedor(int id, String nombre, String telefono, String correo) {
         this.id = id;
         setNombre(nombre);
         setTelefono(telefono);
@@ -29,10 +28,8 @@ public class Proveedor {
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException(
-                    "El nombre del proveedor es obligatorio");
+            throw new IllegalArgumentException("El nombre del proveedor es obligatorio");
         }
-
         this.nombre = nombre;
     }
 
@@ -42,10 +39,8 @@ public class Proveedor {
 
     public void setTelefono(String telefono) {
         if (telefono == null || !telefono.matches("[0-9]{9}")) {
-            throw new IllegalArgumentException(
-                    "El telefono debe contener 9 digitos");
+            throw new IllegalArgumentException("El telefono debe contener 9 digitos");
         }
-
         this.telefono = telefono;
     }
 
@@ -54,12 +49,9 @@ public class Proveedor {
     }
 
     public void setCorreo(String correo) {
-        if (correo == null ||
-                !correo.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new IllegalArgumentException(
-                    "El correo no es valido");
+        if (correo == null || !correo.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            throw new IllegalArgumentException("El correo no es valido");
         }
-
         this.correo = correo;
     }
 

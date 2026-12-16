@@ -11,25 +11,19 @@ public abstract class Videojuego implements GestionStock {
     private String estado;
     private Proveedor proveedor;
 
-    public Videojuego(String codigo, String titulo,
-                      String plataforma, String genero,
-                      int precioBase, int stock,
-                      Proveedor proveedor) {
+    public Videojuego(String codigo, String titulo, String plataforma, String genero, int precioBase, int stock, Proveedor proveedor) {
 
         if (codigo == null || !codigo.matches("VG-[0-9]{4}")) {
-            throw new IllegalArgumentException(
-                    "El codigo debe tener el formato VG-0001");
+            throw new IllegalArgumentException("El codigo debe tener el formato VG-0001");
         }
 
         this.codigo = codigo;
-
         setTitulo(titulo);
         setPlataforma(plataforma);
         setGenero(genero);
         setPrecioBase(precioBase);
         setStock(stock);
         setProveedor(proveedor);
-
         this.estado = "Pendiente";
     }
 
@@ -43,8 +37,7 @@ public abstract class Videojuego implements GestionStock {
 
     public void setTitulo(String titulo) {
         if (titulo == null || titulo.isBlank()) {
-            throw new IllegalArgumentException(
-                    "El titulo es obligatorio");
+            throw new IllegalArgumentException("El titulo es obligatorio");
         }
 
         this.titulo = titulo;
@@ -55,13 +48,9 @@ public abstract class Videojuego implements GestionStock {
     }
 
     public void setPlataforma(String plataforma) {
-        if (!"PC".equals(plataforma)
-                && !"PlayStation".equals(plataforma)
-                && !"Xbox".equals(plataforma)
-                && !"Nintendo".equals(plataforma)) {
+        if (!"PC".equals(plataforma) && !"PlayStation".equals(plataforma) && !"Xbox".equals(plataforma) && !"Nintendo".equals(plataforma)) {
 
-            throw new IllegalArgumentException(
-                    "Plataforma no valida");
+            throw new IllegalArgumentException("Plataforma no valida");
         }
 
         this.plataforma = plataforma;
@@ -72,14 +61,9 @@ public abstract class Videojuego implements GestionStock {
     }
 
     public void setGenero(String genero) {
-        if (!"Accion".equals(genero)
-                && !"Aventura".equals(genero)
-                && !"Deportes".equals(genero)
-                && !"RPG".equals(genero)
-                && !"Estrategia".equals(genero)) {
+        if (!"Accion".equals(genero) && !"Aventura".equals(genero) && !"Deportes".equals(genero) && !"RPG".equals(genero) && !"Estrategia".equals(genero)) {
 
-            throw new IllegalArgumentException(
-                    "Genero no valido");
+            throw new IllegalArgumentException("Genero no valido");
         }
 
         this.genero = genero;
@@ -91,8 +75,7 @@ public abstract class Videojuego implements GestionStock {
 
     public void setPrecioBase(int precioBase) {
         if (precioBase < 1 || precioBase > 200000) {
-            throw new IllegalArgumentException(
-                    "El precio debe estar entre 1 y 200000");
+            throw new IllegalArgumentException("El precio debe estar entre 1 y 200000");
         }
 
         this.precioBase = precioBase;
@@ -104,8 +87,7 @@ public abstract class Videojuego implements GestionStock {
 
     public void setStock(int stock) {
         if (stock < 0 || stock > 1000) {
-            throw new IllegalArgumentException(
-                    "El stock debe estar entre 0 y 1000");
+            throw new IllegalArgumentException("El stock debe estar entre 0 y 1000");
         }
 
         this.stock = stock;
@@ -116,12 +98,9 @@ public abstract class Videojuego implements GestionStock {
     }
 
     public void setEstado(String estado) {
-        if (!"Pendiente".equals(estado)
-                && !"Disponible".equals(estado)
-                && !"Retirado".equals(estado)) {
+        if (!"Pendiente".equals(estado) && !"Disponible".equals(estado) && !"Retirado".equals(estado)) {
 
-            throw new IllegalArgumentException(
-                    "Estado no valido");
+            throw new IllegalArgumentException("Estado no valido");
         }
 
         this.estado = estado;
@@ -133,8 +112,7 @@ public abstract class Videojuego implements GestionStock {
 
     public void setProveedor(Proveedor proveedor) {
         if (proveedor == null) {
-            throw new IllegalArgumentException(
-                    "Debe seleccionar un proveedor");
+            throw new IllegalArgumentException("Debe seleccionar un proveedor");
         }
 
         this.proveedor = proveedor;
@@ -143,20 +121,16 @@ public abstract class Videojuego implements GestionStock {
     @Override
     public void aumentarStock(int cantidad) {
         if (cantidad <= 0 || cantidad > 1000 - stock) {
-            throw new IllegalArgumentException(
-                    "Cantidad de stock no valida");
+            throw new IllegalArgumentException("Cantidad de stock no valida");
         }
-
         setStock(stock + cantidad);
     }
 
     @Override
     public void disminuirStock(int cantidad) {
         if (cantidad <= 0 || cantidad > stock) {
-            throw new IllegalArgumentException(
-                    "Stock insuficiente o cantidad no valida");
+            throw new IllegalArgumentException("Stock insuficiente o cantidad no valida");
         }
-
         setStock(stock - cantidad);
     }
 
